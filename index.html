@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>موشن جرافيك احترافي</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: "#10b981",
+            darkbg: "#0f172a"
+          },
+          screens: {
+            'xs': '475px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar but keep functionality */
+    .no-scrollbar {
+      -ms-overflow-style: none; /* IE and Edge */
+      scrollbar-width: none; /* Firefox */
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none; /* Chrome, Safari and Opera */
+    }
+
+    /* Scroll Reveal */
+    /* .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    } */
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      box-sizing: border-box;
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Video Responsive */
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      height: 0;
+      overflow: hidden;
+    }
+
+    .video-container video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+    }
+
+    /* Touch-friendly buttons */
+    .touch-button {
+      min-height: 48px;
+      min-width: 48px;
+    }
+
+    /* Ensure content doesn't overflow */
+    * {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-800 overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <header class="fixed w-full bg-white/95 backdrop-blur-md shadow-sm z-50">
+    <div class="container mx-auto px-4 xs:px-6 py-1 xs:py-1 flex justify-between items-center">
+      <h1 class="font-bold text-lg xs:text-xl text-darkbg">
+
+        <img src="assets/img/logo.png" height="60" width="160" alt="Ahmed Motion" srcset="Ahmed Motion">
+
+      </h1>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex gap-6 lg:gap-8 font-medium">
+        <a href="#services" class="hover:text-brand transition py-2 px-1">الخدمات</a>
+        <a href="#portfolio" class="hover:text-brand transition py-2 px-1">أعمالي</a>
+        <a href="#reviews" class="hover:text-brand transition py-2 px-1">آراء العملاء</a>
+        <a href="#offer" class="hover:text-brand transition py-2 px-1">العرض</a>
+      </nav>
+      
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden touch-button text-darkbg text-xl">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <!-- WhatsApp Button (Desktop) -->
+      <a href="https://wa.me/970592167295" target="_blank"
+        class="hidden md:inline-block bg-brand text-white p-4 rounded-lg text-sm hover:opacity-90 transition touch-button">
+        اطلب الآن
+      </a>
+    </div>
+    
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="menuOverlay" class="md:hidden fixed inset-0 bg-black/50 z-40 hidden"></div>
+  </header>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu md:hidden fixed inset-y-0 right-0 h-full w-64 bg-white shadow-2xl z-50 p-6 overflow-y-auto no-scrollbar" style="background-color: white !important;">
+      <div class="flex justify-between items-center mb-10">
+        <h2 class="font-bold text-xl text-darkbg">القائمة</h2>
+        <button id="closeMenuBtn" class="touch-button text-darkbg text-xl">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <nav class="flex flex-col gap-6">
+        <a href="#services" class="hover:text-brand transition py-3 border-b border-gray-100 text-lg font-medium text-gray-800">الخدمات</a>
+        <a href="#portfolio" class="hover:text-brand transition py-3 border-b border-gray-100 text-lg font-medium text-gray-800">أعمالي</a>
+        <a href="#reviews" class="hover:text-brand transition py-3 border-b border-gray-100 text-lg font-medium text-gray-800">آراء العملاء</a>
+        <a href="#offer" class="hover:text-brand transition py-3 border-b border-gray-100 text-lg font-medium text-gray-800">العرض</a>
+        
+        <a href="https://wa.me/970592167295" target="_blank"
+          class="mt-6 bg-brand text-white w-full py-3.5 rounded-lg text-center font-semibold hover:opacity-90 transition touch-button no-underline">
+          <i class="fab fa-whatsapp ml-2"></i> اطلب الآن عبر واتساب
+        </a>
+      </nav>
+    </div>
+
+  <!-- Spacing for fixed header -->
+  <div class="h-[59.965px]"></div>
+
+  <!-- HERO WITH BACKGROUND IMAGE -->
+<section class="relative bg-black">
+  <img src="assets/img/hero.jpg" class="absolute inset-0 h-full w-full object-cover opacity-10" />
+  
+  <div class="relative container mx-auto px-6 py-32 text-center text-white">
+    
+    <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+      احصل الآن على <span class="text-green-400">فيديو موشن جرافيك</span>
+      <br>
+     <p class="mt-5"> يزيد من مبيعاتك ويضاعف عملائك</p>
+    </h1>
+
+    <p class="mt-6 text-xl text-gray-200">
+      70% من الشركات تستخدم الفيديو في التسويق لمنتجاتها وخدماتها
+    </p>
+
+    <a href="https://wa.me/970592167295" target="_blank"
+      class="mt-10 inline-block bg-green-500 hover:bg-green-600 transition px-10 py-4 rounded-lg text-lg font-semibold">
+      <i class="fab fa-whatsapp ml-2"></i>
+      تواصل معنا عبر الواتساب
+    </a>
+
+  </div>
+</section>
+
+
+  <!-- SERVICES -->
+  <section id="services" class="py-12 xs:py-16 md:py-20 reveal">
+    <div class="container mx-auto px-4 xs:px-6 text-center">
+      <h2 class="text-2xl xs:text-3xl font-bold mb-8 xs:mb-14">ماذا يشمل طلب فيديو موشن جرافيك؟</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xs:gap-8 md:gap-10">
+        <div class="p-6 xs:p-8 border rounded-xl hover:shadow-xl transition transform hover:-translate-y-2 duration-300 bg-white">
+          <div class="inline-flex items-center justify-center p-3 xs:p-4 bg-brand/10 rounded-full mb-4">
+            <i class="fas fa-lightbulb text-brand text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg xs:text-xl mb-3">إنشاء الفكرة</h3>
+          <p class="text-gray-600 text-sm xs:text-base">تصميم فكرة إبداعية تناسب نشاطك التجاري وتلفت انتباه جمهورك المستهدف.</p>
+        </div>
+        <div class="p-6 xs:p-8 border rounded-xl hover:shadow-xl transition transform hover:-translate-y-2 duration-300 bg-white">
+          <div class="inline-flex items-center justify-center p-3 xs:p-4 bg-brand/10 rounded-full mb-4">
+            <i class="fas fa-edit text-brand text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg xs:text-xl mb-3">كتابة السيناريو</h3>
+          <p class="text-gray-600 text-sm xs:text-base">سكربت تسويقي احترافي يخاطب عملائك ويقنعهم بالمنتج أو الخدمة.</p>
+        </div>
+        <div class="p-6 xs:p-8 border rounded-xl hover:shadow-xl transition transform hover:-translate-y-2 duration-300 bg-white">
+          <div class="inline-flex items-center justify-center p-3 xs:p-4 bg-brand/10 rounded-full mb-4">
+            <i class="fas fa-microphone text-brand text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg xs:text-xl mb-3">التسجيل الصوتي</h3>
+          <p class="text-gray-600 text-sm xs:text-base">تعليق صوتي بجودة استوديو احترافية بصوت مناسب للعلامة التجارية.</p>
+        </div>
+      </div>
+      
+      <div class="mt-10 xs:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xs:gap-8 md:gap-10">
+        <div class="p-6 xs:p-8 border rounded-xl hover:shadow-xl transition transform hover:-translate-y-2 duration-300 bg-white">
+          <div class="inline-flex items-center justify-center p-3 xs:p-4 bg-brand/10 rounded-full mb-4">
+            <i class="fas fa-play-circle text-brand text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg xs:text-xl mb-3">الموشن جرافيك</h3>
+          <p class="text-gray-600 text-sm xs:text-base">رسوم متحركة عالية الجودة تجذب المشاهد وتوصل رسالتك بشكل فني.</p>
+        </div>
+        <div class="p-6 xs:p-8 border rounded-xl hover:shadow-xl transition transform hover:-translate-y-2 duration-300 bg-white">
+          <div class="inline-flex items-center justify-center p-3 xs:p-4 bg-brand/10 rounded-full mb-4">
+            <i class="fas fa-music text-brand text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg xs:text-xl mb-3">المؤثرات الصوتية</h3>
+          <p class="text-gray-600 text-sm xs:text-base">إضافة المؤثرات والموسيقى المناسبة لتعزيز المشاعر والتأثير.</p>
+        </div>
+        <div class="p-6 xs:p-8 border rounded-xl hover:shadow-xl transition transform hover:-translate-y-2 duration-300 bg-white">
+          <div class="inline-flex items-center justify-center p-3 xs:p-4 bg-brand/10 rounded-full mb-4">
+            <i class="fas fa-film text-brand text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg xs:text-xl mb-3">التعديل النهائي</h3>
+          <p class="text-gray-600 text-sm xs:text-base">مراجعة وتعديلات نهائية لضمان جودة المنتج قبل التسليم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section id="offer" class="py-12 xs:py-16 md:py-20 bg-darkbg text-white text-center reveal">
+    <div class="container mx-auto px-4 xs:px-6">
+      <h2 class="text-2xl xs:text-3xl md:text-4xl font-bold text-brand mb-6">
+        خصم 30% لفترة محدودة
+      </h2>
+      
+      <p class="text-gray-300 mb-8 max-w-xl mx-auto">
+        ينتهي الخصم فور انتهاء الوقت التالي
+      </p>
+
+      <!-- COUNTDOWN -->
+      <div class="flex flex-wrap justify-center gap-3 xs:gap-4 md:gap-6 text-xl xs:text-2xl md:text-3xl font-bold mb-8 xs:mb-10">
+        <div class="hidden bg-white text-black px-4 xs:px-6 py-3 xs:py-4 rounded-lg min-w-[70px] xs:min-w-[90px]">
+          <span id="days">00</span>
+          <div class="text-xs xs:text-sm mt-1 xs:mt-2">يوم</div>
+        </div>
+        <div class="bg-white text-black px-4 xs:px-6 py-3 xs:py-4 rounded-lg min-w-[70px] xs:min-w-[90px]">
+          <span id="hours">00</span>
+          <div class="text-xs xs:text-sm mt-1 xs:mt-2">ساعة</div>
+        </div>
+        <div class="bg-white text-black px-4 xs:px-6 py-3 xs:py-4 rounded-lg min-w-[70px] xs:min-w-[90px]">
+          <span id="minutes">00</span>
+          <div class="text-xs xs:text-sm mt-1 xs:mt-2">دقيقة</div>
+        </div>
+        <div class="bg-white text-black px-4 xs:px-6 py-3 xs:py-4 rounded-lg min-w-[70px] xs:min-w-[90px]">
+          <span id="seconds">00</span>
+          <div class="text-xs xs:text-sm mt-1 xs:mt-2">ثانية</div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/970592167295" target="_blank"
+        class="inline-block bg-brand hover:opacity-90 transition px-6 xs:px-8 py-3 xs:py-4 rounded-lg text-base xs:text-lg font-semibold touch-button">
+        <i class="fab fa-whatsapp ml-2"></i> أريد الحصول على الفيديو الآن
+      </a>
+      
+      <p class="text-sm text-gray-400 mt-4">
+        الضمان يشمل استرداد 100% من المبلغ في حال عدم الرضا
+      </p>
+    </div>
+  </section>
+
+  <!-- GUARANTEE -->
+  <section class="py-12 xs:py-16 md:py-20 bg-gray-50 text-center reveal">
+    <div class="container mx-auto px-4 xs:px-6">
+      <div class="inline-flex items-center justify-center p-3 xs:p-4 bg-brand/10 rounded-full mb-4">
+        <i class="fas fa-shield-alt text-brand text-2xl"></i>
+      </div>
+      <h2 class="text-2xl xs:text-3xl font-bold mb-4">ضمان استرداد 100%</h2>
+      <p class="max-w-3xl mx-auto text-gray-600 leading-relaxed text-base xs:text-lg px-2">
+        في حال عدم رضاك الكامل عن العمل، يمكنك استرداد المبلغ المدفوع بالكامل خلال 7 أيام من التسليم.
+      </p>
+    </div>
+  </section>
+
+  <!-- NEW PORTFOLIO SECTION -->
+  <section id="portfolio" class="py-12 xs:py-16 md:py-24 bg-white reveal">
+    <div class="container mx-auto px-4 xs:px-6">
+      <div class="flex flex-col-reverse md:flex-row md:gap-12 lg:gap-16 items-center">
+        <!-- VIDEO (LEFT on desktop, bottom on mobile) -->
+        <!-- داخل قسم PORTFOLIO، استبدل الكود الحالي للفيديو بهذا -->
+<div class="w-full md:w-1/2 mt-8 md:mt-0">
+    <div class="rounded-xl xs:rounded-2xl overflow-hidden shadow-lg xs:shadow-xl">
+        <div class="video-container">
+            <!-- فيديو YouTube المضمن -->
+            <iframe 
+                src="https://www.youtube.com/embed/6OqztO979p4" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen
+                class="w-full h-full absolute top-0 left-0">
+            </iframe>
+        </div>
+        <div class="bg-gray-50 p-4 text-center">
+            <p class="text-sm text-gray-600">مثال على أحد أعمالي في مجال الموشن جرافيك - تصميم لخدمة الدفع Rpay</p>
+        </div>
+    </div>
+</div>
+
+        <!-- TEXT (RIGHT on desktop, top on mobile) -->
+        <div class="w-full md:w-1/2 text-right">
+          <div class="flex items-center gap-3 xs:gap-4 mb-4 xs:mb-6">
+            <div class="bg-brand/10 text-brand p-3 xs:p-4 rounded-xl">
+              <i class="fas fa-play-circle text-xl"></i>
+            </div>
+            <h2 class="text-2xl xs:text-3xl font-bold">أعمالي السابقة</h2>
+          </div>
+
+          <p class="text-gray-600 leading-relaxed mb-4 xs:mb-6 text-sm xs:text-base">
+            هنا يمكنك مشاهدة أحد المشاريع التي قمت بتنفيذها لعملائي.
+            أركز على صناعة فيديوهات تحقق نتائج فعلية وتزيد المبيعات وتنقل الرسالة التسويقية بفعالية.
+          </p>
+
+          <ul class="space-y-2 xs:space-y-3 text-gray-700 mb-6">
+            <li class="flex items-center">
+              <i class="fas fa-check-circle text-brand ml-2"></i>
+              <span>جودة إخراج عالية واحترافية</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check-circle text-brand ml-2"></i>
+              <span>سكربت تسويقي احترافي وجذاب</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check-circle text-brand ml-2"></i>
+              <span>تسليم في الوقت المحدد دون تأخير</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-check-circle text-brand ml-2"></i>
+              <span>دعم فني وتعديلات حتى الرضا التام</span>
+            </li>
+          </ul>
+          
+          <a href="#contact" class="inline-block border border-brand text-brand hover:bg-brand hover:text-white transition px-6 py-3 rounded-lg font-medium touch-button">
+            شاهد المزيد من الأعمال
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="py-12 xs:py-16 md:py-20 bg-gray-50 reveal">
+    <div class="container mx-auto px-4 xs:px-6 text-center">
+      <h2 class="text-2xl xs:text-3xl font-bold mb-8 xs:mb-14">آراء العملاء</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 xs:gap-8">
+        <div class="bg-white p-6 xs:p-8 rounded-xl shadow-sm hover:shadow-md transition text-right">
+          <div class="flex items-center justify-end mb-4">
+            <div class="text-yellow-400 text-lg">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <p class="text-gray-600 leading-relaxed text-sm xs:text-base">
+            "تجربة ممتازة واحترافية عالية. الفيديو حقق نتائج تفوق التوقعات وزاد من تفاعل العملاء مع العلامة التجارية بشكل ملحوظ."
+          </p>
+          <div class="mt-4 xs:mt-6 pt-4 border-t border-gray-100">
+            <h4 class="font-semibold text-brand">إبراهيم عامر</h4>
+            <p class="text-gray-500 text-sm">مالك متجر إلكتروني</p>
+          </div>
+        </div>
+        
+        <div class="bg-white p-6 xs:p-8 rounded-xl shadow-sm hover:shadow-md transition text-right">
+          <div class="flex items-center justify-end mb-4">
+            <div class="text-yellow-400 text-lg">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+          <p class="text-gray-600 leading-relaxed text-sm xs:text-base">
+            "جودة رائعة والتزام كامل بالمواعيد. الفريق محترف ويعرف كيف يوصل الرسالة بشكل مؤثر. أنصح بالتعامل معهم."
+          </p>
+          <div class="mt-4 xs:mt-6 pt-4 border-t border-gray-100">
+            <h4 class="font-semibold text-brand">عبدالله المطيري</h4>
+            <p class="text-gray-500 text-sm">مدير تسويق في شركة تقنية</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-8 xs:mt-12">
+        <a href="https://wa.me/970592167295" target="_blank"
+          class="inline-block bg-brand text-white hover:opacity-90 transition px-6 xs:px-8 py-3 xs:py-4 rounded-lg text-base xs:text-lg font-semibold touch-button">
+          <i class="fab fa-whatsapp ml-2"></i> انضم لعملائنا الراضين
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section id="contact" class="py-12 xs:py-16 md:py-20 bg-darkbg text-white text-center reveal">
+    <div class="container mx-auto px-4 xs:px-6">
+      <h2 class="text-2xl xs:text-3xl md:text-4xl font-bold mb-4 xs:mb-6">مستعد لتحويل فكرتك إلى فيديو مؤثر؟</h2>
+      <p class="text-gray-300 mb-8 xs:mb-10 max-w-2xl mx-auto text-sm xs:text-base">
+        تواصل معنا الآن واحصل على استشارة مجانية لفيديو موشن جرافيك يلبي أهدافك التسويقية.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row justify-center gap-4 xs:gap-6">
+        <a href="https://wa.me/970592167295" target="_blank"
+          class="bg-brand hover:opacity-90 transition px-6 xs:px-8 py-3 xs:py-4 rounded-lg text-base xs:text-lg font-semibold touch-button flex items-center justify-center">
+          <i class="fab fa-whatsapp ml-2 text-xl"></i> تواصل عبر واتساب
+        </a>
+        
+        <a href="https://wa.me/970592167295" target="_blank"
+          class="border border-white hover:bg-white/10 transition px-6 xs:px-8 py-3 xs:py-4 rounded-lg text-base xs:text-lg font-semibold touch-button flex items-center justify-center">
+          <i class="fas fa-phone ml-2"></i> اتصل بنا الآن
+        </a>
+      </div>
+      
+      <div class="mt-8 xs:mt-12 pt-6 xs:pt-8 border-t border-white/20">
+        <p class="text-gray-400 text-sm">
+          Ahmed Motion © 2026 - جميع الحقوق محفوظة
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCROLL REVEAL SCRIPT -->
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      menuOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    });
+    
+    closeMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuOverlay.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    });
+    
+    menuOverlay.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuOverlay.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    });
+    
+    // Close menu when clicking on links
+    const mobileLinks = document.querySelectorAll('#mobileMenu a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuOverlay.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+    });
+
+    // Scroll Reveal
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('.reveal');
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const elementVisible = 100;
+
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+    
+    // Initial check
+    revealOnScroll();
+    
+    // Listen for scroll
+    window.addEventListener("scroll", revealOnScroll);
+    const now = new Date();
+
+const offerEndDate = new Date(
+  now.getFullYear(),
+  now.getMonth(),
+  now.getDate(),
+  23, 59, 59
+);
+
+console.log(offerEndDate);
+    // Countdown Timer
+    // 🔥 غيّر التاريخ من هنا فقط
+    // const offerEndDate = "2026-02-18T23:59:59";
+
+    const countdown = () => {
+      const end = new Date(offerEndDate).getTime();
+      const now = new Date().getTime();
+      const distance = end - now;
+
+      if (distance < 0) {
+        // If countdown is over
+        document.getElementById('days').innerText = '00';
+        document.getElementById('hours').innerText = '00';
+        document.getElementById('minutes').innerText = '00';
+        document.getElementById('seconds').innerText = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days < 10 ? '0' + days : days;
+      document.getElementById("hours").innerText = hours < 10 ? '0' + hours : hours;
+      document.getElementById("minutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+      document.getElementById("seconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+    };
+
+    // Update countdown every second
+    setInterval(countdown, 1000);
+    
+    // Initial call
+    countdown();
+    
+    // Fix for mobile viewport height
+    function setVH() {
+      let vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+    
+    setVH();
+    window.addEventListener('resize', setVH);
+    window.addEventListener('orientationchange', setVH);
+  </script>
+
+</body>
+
+</html>
